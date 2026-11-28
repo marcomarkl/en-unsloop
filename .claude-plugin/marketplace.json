@@ -1,0 +1,14 @@
+{
+  "name": "en-unsloop",
+  "description": "Writing rules for English text that does not read as machine-written",
+  "owner": {
+    "name": "Marco Markl"
+  },
+  "plugins": [
+    {
+      "name": "en-unsloop",
+      "source": "./plugins/en-unsloop",
+      "description": "American English, no em dashes, tone and format matched to purpose and audience."
+    }
+  ]
+}

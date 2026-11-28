@@ -1,0 +1,20 @@
+{
+  "name": "en-unsloop",
+  "interface": {
+    "displayName": "en-unsloop"
+  },
+  "plugins": [
+    {
+      "name": "en-unsloop",
+      "source": {
+        "source": "local",
+        "path": "./plugins/en-unsloop"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

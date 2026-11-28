@@ -1,0 +1,12 @@
+{
+  "name": "en-unsloop",
+  "version": "1.0.0",
+  "description": "Writing rules for English text that does not read as machine-written: American English, no em dashes, tone and format matched to purpose and audience.",
+  "author": {
+    "name": "Marco Markl"
+  },
+  "homepage": "https://github.com/marcomarkl/en-unsloop",
+  "repository": "https://github.com/marcomarkl/en-unsloop",
+  "license": "MIT",
+  "keywords": ["english", "american-english", "writing", "style"]
+}
