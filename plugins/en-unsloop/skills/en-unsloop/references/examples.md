@@ -44,6 +44,20 @@ After:
 
 Why it is better: A short message needs no list with bold lead-ins and no emojis. "We start" replaces the evasive "serves as the kickoff for".
 
+## Contact paragraph with a keyword list
+
+Before:
+
+<!-- check:off -->
+> Speaking request, press inquiry or a question about an open position: Feel free to reach out to us anytime through the contact form.
+<!-- check:on -->
+
+After:
+
+> If you would like to invite us to speak, have a press inquiry or want to ask about an open position, write to us through the contact form.
+
+Why it is better: In the before text, three nouns stand in front of the colon and no verb says what the reader should do with them. The items are also built unevenly: the first two are bare nouns, the third has an article and a phrase attached. In the after text, each item has its own verb, all three follow the same build, and the sentence carries the request itself. "Feel free" and "anytime" add nothing and are gone.
+
 ## Article paragraph with inflated significance
 
 Before:

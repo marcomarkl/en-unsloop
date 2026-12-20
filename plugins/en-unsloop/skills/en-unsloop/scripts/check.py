@@ -42,6 +42,7 @@ RULES = {
     "contrast": "contrast figure, check whether it is needed (avoid piling them up)",
     "connector": "several paragraphs open with a connector word",
     "colon-reveal": "colon used as a reveal, better as a full sentence",
+    "keyword-list": "keywords before a colon without a verb, better a sentence that ties them in",
     "filler": "filler phrase or chat leftover, usually removable",
     "transition-question": "rhetorical transition question, say it directly",
     "inline-header": "list with a bold lead-in and colon",
@@ -276,6 +277,74 @@ RE_COLON_REVEAL = re.compile(
     r"|Translation|Spoiler)\s?:",
     re.IGNORECASE,
 )
+
+# Keyword list instead of a sentence: nouns joined by "or", or by commas and
+# "and", in front of a colon, followed by a full clause. A comma alone is not
+# enough, because it also stands between adjectives. English has no capitalized nouns, so
+# a segment counts as verbless only when none of its words marks a verb or a
+# clause (pronoun, auxiliary, "to" before a verb, a past form without an
+# article). Segments that open with a preposition, a number word or an
+# interjection, items with a capital letter (names) and gerund lists are left
+# out, as are list items, headings, tables and bold labels.
+RE_KEYWORD_SEGMENT = re.compile(r"(?:^\s*|(?<=[.!?] ))([^.!?:;\n]{3,160}?):\s+(\S[^\n]*)")
+RE_KEYWORD_SPLIT = re.compile(r",\s*(?:(?:or|and)\s+)?|\s+or\s+")
+RE_KEYWORD_WORD = re.compile(r"[A-Za-z'\u2019]+")
+KEYWORD_CLAUSE_WORDS = set(
+    "i you we they he she it me us them is are was were be been being am have has had do does did"
+    " can could will would shall should may might must let please here there what how why when where"
+    " who whom which whose if whether while because so but than that this these those not no yes"
+    " hi hello hey dear thanks thank note".split()
+)
+KEYWORD_LEADS = set(
+    "about above across after against along among around as at before behind below beside between"
+    " beyond by during except for from in including inside into like near of off on onto out outside"
+    " over per since such through throughout to toward under unlike until upon via with within without"
+    " one two three four five six seven eight nine ten both either neither all most many several few".split()
+)
+KEYWORD_INTERJECTIONS = set(
+    "okay ok alright so well now also first second third finally plus again today tomorrow yesterday"
+    " then still instead otherwise anyway honestly frankly sorry oh yes no great good perfect sure".split()
+)
+KEYWORD_DETERMINERS = set(
+    "a an the my your our their his her its this that these those any some every each one".split()
+)
+
+
+def keyword_lists(masked: str) -> list[tuple[int, int]]:
+    s = masked.strip()
+    if not s or s[0] in "#|-*+" or re.match(r"\d+[.)]\s", s) or "**" in s or "__" in s:
+        return []
+    found = []
+    for m in RE_KEYWORD_SEGMENT.finditer(masked):
+        before, after = m.group(1).strip(), m.group(2)
+        if not re.search(r"\bor\b|,.*\band\b", before) or re.search(r"\d", before):
+            continue
+        items = [x.strip() for x in RE_KEYWORD_SPLIT.split(before) if x.strip()]
+        if len(items) < 2 or any(x[0].isupper() for x in items[1:]):
+            continue
+        words = RE_KEYWORD_WORD.findall(before)
+        if not 2 <= len(words) <= 14 or not words[0][0].isupper():
+            continue
+        low = [w.lower() for w in words]
+        if any(w in KEYWORD_CLAUSE_WORDS or "'" in w or "\u2019" in w for w in low):
+            continue
+        if any(w.endswith("ed") and (i == 0 or low[i - 1] not in KEYWORD_DETERMINERS)
+               for i, w in enumerate(low)):
+            continue
+        if any(a == "to" and b not in KEYWORD_DETERMINERS for a, b in zip(low, low[1:])):
+            continue
+        heads = [RE_KEYWORD_WORD.findall(x) for x in items]
+        if any(h and h[0].lower() in KEYWORD_LEADS for h in heads):
+            continue
+        if all(h and h[0].lower().endswith("ing") for h in heads):
+            continue
+        if len(heads[0]) == 1 and heads[0][0].lower() in KEYWORD_INTERJECTIONS:
+            continue
+        if len(RE_KEYWORD_WORD.findall(after)) < 3:
+            continue
+        found.append((m.start(1), m.end(1) + 1))
+    return found
+
 
 RE_FILLER = re.compile(
     r"\b(?:it" + APOS + r"s worth noting|it is worth noting|worth mentioning"
@@ -516,6 +585,9 @@ def check_text(
 
         for m in RE_COLON_REVEAL.finditer(masked):
             report(nr, "colon-reveal", raw, m.start(), m.end())
+        if not is_heading:
+            for start, end in keyword_lists(masked):
+                report(nr, "keyword-list", raw, start, end)
         for m in RE_FILLER.finditer(masked):
             report(nr, "filler", raw, m.start(), m.end())
         if not is_heading:

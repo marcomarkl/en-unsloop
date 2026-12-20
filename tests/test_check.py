@@ -141,6 +141,32 @@ class SentencePatterns(unittest.TestCase):
         self.assertIn("colon-reveal", rules("We tested it. The result: all good."))
         self.assertEqual(rules("The results of the test are good."), set())
 
+    def test_keyword_list(self):
+        self.assertIn("keyword-list", rules(
+            "Press inquiry, partnership or an invitation to an event: Feel free to write to me now."))
+        self.assertIn("keyword-list", rules("Thanks for visiting. Billing question or a refund: Contact our support team."))
+        self.assertIn("keyword-list", rules("> A quote, a demo or a partnership: Get in touch with us."))
+        self.assertIn("keyword-list", rules("Returns, exchanges or a damaged order: our team will sort it out."))
+
+    def test_keyword_list_with_verb(self):
+        self.assertEqual(rules("If you need a quote, want a demo or have a partnership in mind, get in touch."), set())
+        self.assertEqual(rules("Want to talk about press or invite us to an event: Write to me."), set())
+        self.assertEqual(rules("Planning, building and running: we handle all of it."), set())
+        self.assertEqual(rules("We have three wishes: peace, time and money."), set())
+
+    def test_keyword_list_exceptions(self):
+        self.assertEqual(rules("Cost and schedule: details follow next week."), set())
+        self.assertEqual(rules("Write the way an informed, unpretentious professional writes: clear and concrete."), set())
+        self.assertEqual(rules("Monday, Tuesday or Wednesday: open."), set())
+        self.assertEqual(rules("Update, December 3: the store opens at noon."), set())
+        self.assertEqual(rules("Anna, Ben: please review the draft today."), set())
+        self.assertEqual(rules("Hi Anna, quick question: can you send the file?"), set())
+        self.assertEqual(rules("Okay, team: here is the plan for Monday."), set())
+        self.assertEqual(rules("Before every output, three questions: Are all facts real?"), set())
+        self.assertEqual(rules("The Artemis II crew, from left: two astronauts and a pilot."), set())
+        self.assertEqual(rules("- Costs, dates or process: details follow next week."), set())
+        self.assertEqual(rules("## Costs, dates or process: what applies"), set())
+
     def test_filler_and_question(self):
         self.assertIn("filler", rules("It's worth noting that it works."))
         self.assertIn("filler", rules(f"The plan is fine, and it{APO}s worth noting the cost."))
@@ -297,6 +323,7 @@ class OwnFiles(unittest.TestCase):
 EXPECTED = {
     "Customer email in plain text": {"em-dash", "contrast", "filler", "range"},
     "Internal Slack message": {"emoji", "inline-header", "verb-evasive"},
+    "Contact paragraph with a keyword list": {"keyword-list"},
     "Article paragraph with inflated significance": {"em-dash", "ai-vocabulary", "verb-evasive"},
     "Report paragraph in nominal style": {"connector", "verb-stiff"},
     "Marketing post": {"emoji", "contrast", "em-dash", "colon-reveal", "ai-vocabulary"},

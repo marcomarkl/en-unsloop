@@ -82,10 +82,12 @@ Prepositions follow American use: "on the weekend", "different from", "in the ho
 
 Periods and commas go inside closing quotation marks, colons and semicolons outside. The serial comma ("red, white, and blue") is the tendency, unless a house style says otherwise.
 
+In a greeting, use a title ("Dear Dr. Rivera") when the person uses it, for example in their signature. Single quotation marks are only for a quote inside a quote.
+
 Dates are written as "January 1, 2026" or "01/01/2026", one form per text. ISO dates in file names stay. Numbers use a comma for thousands and a period for decimals (1,200.50). Amounts are written as "$12", "$12.00" or "USD 12.00".
 
-Ranges between numbers take an en dash or "to": "2020 to 2024", "pp. 12 to 18". Ranges between words always take "to": "Monday to Friday", "June to August".
+Ranges between numbers take an en dash or "to": "2020 to 2024", "pp. 12 to 18". Ranges between words always take "to": "Monday to Friday", "June to August", "Boston to Chicago". A plain hyphen never marks a range.
 
 ## What stays unchanged
 
-Direct quotations, proper names, company and product names, titles of other works and titles of laws and standards are not Americanized. A British spelling inside a quotation or a name such as "Labour Party" or "World Food Programme" is not an error. Another variety of English is used only when the user explicitly asks for it.
+Direct quotations, proper names, company and product names, titles of other works and titles of laws and standards are not Americanized. A British spelling inside a quotation or a name such as "Labour Party" or "World Food Programme" is not an error. Common loanwords and technical terms stay as they are. Another variety of English is used only when the user explicitly asks for it.

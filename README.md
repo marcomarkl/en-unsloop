@@ -1,6 +1,6 @@
 # en-unsloop
 
-A plugin with writing rules for English text that is published or passed on. It produces American English without em dashes, matches tone and format to purpose and audience, and avoids the patterns that give machine-written text away.
+A plugin with writing rules for English text meant for other readers, from the first draft in chat to the published version. It produces American English without em dashes, matches tone and format to purpose and audience, and avoids the patterns that give machine-written text away.
 
 The plugin contains a single skill in the open SKILL.md format. As a plugin it runs in the Claude app, in Cowork, in Claude Code, in Codex and in the ChatGPT desktop app. In ChatGPT in the browser, the skill is uploaded as a ZIP file.
 
@@ -91,7 +91,7 @@ If other style skills with their own rules for English text are installed, it is
 
 ## Check script
 
-The script reports patterns such as em dashes, ranges with a hyphen, contrast figures, colon reveals, British spellings, piled-up vocabulary typical of machine-written text, mixed quotation marks, lists with bold lead-ins and leftovers from other tools. Findings are hints, not verdicts.
+The script reports patterns such as em dashes, ranges with a hyphen, contrast figures, colon reveals, keyword lists without a verb in front of a colon, British spellings, piled-up vocabulary typical of machine-written text, mixed quotation marks, lists with bold lead-ins and leftovers from other tools. Findings are hints, not verdicts.
 
 ```bash
 python3 plugins/en-unsloop/skills/en-unsloop/scripts/check.py text.md
@@ -124,4 +124,4 @@ MIT, see `LICENSE`.
 
 ## Last updated
 
-November 2026.
+December 2026.

@@ -1,6 +1,6 @@
 {
   "name": "en-unsloop",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Writing rules for English text that does not read as machine-written: American English, no em dashes, tone and format matched to purpose and audience.",
   "author": {
     "name": "Marco Markl"
