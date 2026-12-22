@@ -37,7 +37,7 @@ Two ecosystems share the same skill folder, each with its own manifest and marke
 
 Both plugin manifests carry the same details. Whoever changes the version or description changes both. Both find the skill through the convention `skills/<name>/SKILL.md`, so neither needs a `skills` field. The marketplaces point to the plugin with `./plugins/en-unsloop`.
 
-`SKILL.md` is loaded every time the skill triggers, the files in `references/` only when needed. Details, lists and examples therefore belong in `references/`, not in `SKILL.md`. `README.md` and this file are for people only and are not loaded by the skill.
+`SKILL.md` is loaded every time the skill triggers, the files in `references/` only when needed. Details, lists and examples therefore belong in `references/`, not in `SKILL.md`. `README.md` is for people and this file is for Claude Code; the skill loads neither.
 
 The Markdown tables in `references/` are also the data of the check script; there is no second copy in the code:
 
